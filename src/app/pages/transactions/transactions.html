@@ -1,0 +1,57 @@
+
+<div class="container mt-4">
+
+
+<h2 mb-4>Historique des transactions</h2>
+
+<table class="table table-striped table-hover table-bordered shadow"> 
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Type</th>
+      <th>Montant</th>
+      <th>Date</th>
+    </tr>
+  </thead> 
+  <tbody>
+
+    @for (t of transactions(); track t.id) {
+      <tr>
+        <td>{{ t.id }}</td>
+
+        <td>
+          @if (t.type_transaction === 'depot') {
+            <span class="badge bg-success">Dépôt</span>
+          } @else if (t.type_transaction === 'retrait') {
+            <span class="badge bg-danger">Retrait</span>
+          }
+        
+        @else if (t.type_transaction === 'virement debit') {
+          <span class="badge bg-warning text-dark">Virement débit</span>
+        } @else if (t.type_transaction === 'virement credit') {
+          <span class="badge bg-info text-dark">Virement crédit</span>
+        } @else {
+          {{ t.type_transaction }}
+        }
+
+        </td>
+
+        <td>{{ t.montant | number:'1.2-2' }} FCFA</td>
+
+        @if (t.date_transaction ==='None' || t.date_transaction === null) {
+          <td>{{ t.date_transaction | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+        } 
+        <td>{{ t.date_transaction }}</td>
+      
+      </tr> 
+    } @empty {
+   
+      <tr>
+        <td colspan="4" class="text-center">Aucune transaction trouvée.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+
+</div>

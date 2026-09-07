@@ -1,0 +1,11 @@
+.navbar{
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+}
+
+.nav-link{
+    font-weight: 600;
+}
+
+.nav-link:hover{
+    color:#ffc107 !important;
+}

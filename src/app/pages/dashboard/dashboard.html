@@ -1,0 +1,111 @@
+@if (compte ()) {
+
+  <div class="container">
+
+    <div  class="alert alert-primary">
+      <h4>
+        Binvenue sur banque web
+      </h4>
+      <p>
+        Gérez vos comptes et opérations en toute sécurité et simplicité.
+      </p>
+    </div>
+    <h2 class="mb-4">
+      Tableau de bord bancaire
+    </h2>
+
+    <div class="row g-4">
+      
+        <div class="col-md-4">
+
+          <div class="card shadow-0 md-4">
+
+            <div class="card-body text-center">
+              <h5 class="text-muted">Numéro de compte</h5>
+
+              <h3 class="text-primary">{{ compte().numero_compte }}</h3>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="col-md-4">
+
+          <div class="card shadow-0 md-4">
+
+            <div class="card-body text-center">
+              <h5 class="text-muted">Solde</h5>
+
+              <h3 class="text-success">{{ compte().solde | number:'1.0-0' }}FCFA</h3>
+
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-md-4">
+
+          <div class="card shadow-0 md-4">
+
+            <div class="card-body text-center">
+              <h5 class="text-muted">Type</h5>
+
+              <h3 class="text-info">{{ compte().type_compte }}</h3>
+
+            </div>
+
+          </div>
+        </div> 
+
+          
+        <div class="col-md-4">
+
+          <div class="card shadow text-center border-0">
+
+            <div class="card-body">
+              <h5 >Transactions</h5>
+
+              <h2>{{ nombreTransactions() }}</h2>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="col-md-4">
+
+          <div class="card shadow text-center border-0">
+
+            <div class="card-body">
+              <h5 class="text-succes">Depots</h5>
+
+              <h2>{{ totalDepot() | number: '1.0-0' }} FCFA</h2>
+
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-md-4">
+
+          <div class="card shadow text-center border-0">
+
+            <div class="card-body">
+              <h5 class="text-danger">Retraits</h5>
+
+              <h2>{{ totalRetrait() | number: '1.0-0'}} FCFA</h2>
+
+            </div>
+
+          </div>
+        </div>
+
+    </div>
+    
+  </div>
+
+}
+
